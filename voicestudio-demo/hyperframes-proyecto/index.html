@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: radial-gradient(circle at 50% 35%, #3a1f2b, #0d0a0c 70%);
+      }
+      body {
+        font-family: "Inter", sans-serif;
+      }
+      code,
+      pre,
+      .monospace {
+        font-family: "JetBrains Mono", monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="4.32"
+      data-width="1080"
+      data-height="1920"
+    >
+      
+      <audio
+        id="a-roll-audio"
+        src="prueba.mp3"
+        data-start="0"
+        data-duration="4.32"
+        data-track-index="2"
+        data-volume="1"
+      ></audio>
+
+      <div id="title" class="clip" data-start="0" data-duration="4.32" data-track-index="1"
+           style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;color:#f6e7ec;text-align:center">
+        <div id="kicker" style="font-size:44px;letter-spacing:12px;color:#d9a3b5">ESTUDIO DE</div>
+        <div id="word" style="font-size:180px;font-weight:800;line-height:1">Pestañas</div>
+        <div id="line" style="width:420px;height:6px;background:#d9a3b5;transform-origin:left"></div>
+        <div id="sub" style="font-size:40px;color:#c9b3bb">Prueba VoiceStudio + HyperFrames</div>
+      </div>
+      <!--
+        Add your clips here. Example:
+        <div id="title" class="clip" data-start="0" data-duration="5" data-track-index="1"
+             style="font-size: 64px; color: #fff; padding: 40px">
+          Hello World
+        </div>
+      -->
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      tl.from("#kicker", { opacity: 0, y: 40, duration: 0.6 }, 0.1);
+      tl.from("#word", { opacity: 0, scale: 0.85, duration: 0.9, ease: "power3.out" }, 0.3);
+      tl.from("#line", { scaleX: 0, duration: 0.8, ease: "power2.inOut" }, 0.9);
+      tl.from("#sub", { opacity: 0, y: 30, duration: 0.6 }, 1.4);
+      tl.to("#title", { opacity: 0, duration: 0.5 }, 3.8);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
