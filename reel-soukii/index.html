@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      :root {
+        --rose: #e8b4c4;
+        --cream: #fbf1f4;
+        --ink: #140b10;
+        --plum: #4a2333;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ink); }
+      body { font-family: "Montserrat", sans-serif; color: var(--cream); }
+
+      .photo { position: absolute; inset: 0; overflow: hidden; }
+      .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .shade { position: absolute; inset: 0;
+        background: linear-gradient(180deg, rgba(20,11,16,0.55) 0%, rgba(20,11,16,0.05) 45%, rgba(20,11,16,0.75) 100%); }
+
+      /* All copy lives inside the Reels-safe band: x 120-780, y 300-1240 */
+      .copy { position: absolute; left: 120px; width: 660px; }
+      .serif { font-family: "Playfair Display", serif; font-weight: 700; line-height: 1.02; }
+      .tag { display: inline-block; font-weight: 700; font-size: 34px; letter-spacing: 8px;
+        padding: 14px 26px; background: var(--rose); color: var(--ink); }
+      .label { font-weight: 700; font-size: 30px; letter-spacing: 10px; color: var(--rose); }
+
+      #hook-pov { font-size: 52px; font-weight: 700; letter-spacing: 6px; color: var(--rose); }
+      #hook-line { font-size: 112px; margin-top: 18px; text-shadow: 0 6px 30px rgba(0,0,0,0.45); }
+
+      .svc-name { font-size: 96px; margin-top: 16px; text-shadow: 0 6px 30px rgba(0,0,0,0.45); }
+
+      #mob .line { font-size: 100px; }
+      #mob .line + .line { margin-top: 12px; }
+      #mob-door { color: var(--rose); }
+      #mob-city { margin-top: 44px; display: flex; align-items: center; gap: 16px; font-weight: 700;
+        font-size: 36px; letter-spacing: 10px; }
+
+      #end { position: absolute; inset: 0;
+        background: radial-gradient(circle at 40% 38%, var(--plum) 0%, var(--ink) 72%); }
+      #end-handle { font-size: 76px; }
+      #end-rule { width: 260px; height: 5px; background: var(--rose); margin: 40px 0; transform-origin: left; }
+      #end-what { font-size: 38px; font-weight: 700; line-height: 1.45; }
+      #end-cta { margin-top: 56px; display: inline-block; background: var(--rose); color: var(--ink);
+        font-weight: 700; font-size: 40px; letter-spacing: 4px; padding: 26px 40px; }
+      #end-phone { margin-top: 30px; font-size: 36px; letter-spacing: 2px; color: var(--rose); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="18.5"
+         data-width="1080" data-height="1920">
+
+      <!-- 1. HOOK 0-2.6s : result + one bold line already on frame 0 -->
+      <div id="hook" class="clip" data-start="0" data-duration="2.6" data-track-index="1" data-track-kind="graphics">
+        <div class="photo" data-layout-allow-overflow><img id="hook-img" src="assets/photo1.jpg" data-var-src="photo1" alt="" /></div>
+        <div class="shade"></div>
+        <div class="copy" style="top: 330px">
+          <div id="hook-pov" data-var-text="hookPov">POV:</div>
+          <div id="hook-line" class="serif" data-var-text="hookLine">You never need mascara again</div>
+        </div>
+      </div>
+
+      <!-- 2. BEFORE / AFTER 2.6-6.6s -->
+      <div id="ba" class="clip" data-start="2.6" data-duration="4" data-track-index="1" data-track-kind="graphics">
+        <div class="photo" data-layout-allow-overflow><img id="before-img" src="assets/photo2.jpg" data-var-src="photo2" alt="" /></div>
+        <div id="after" class="photo" data-layout-allow-overflow><img id="after-img" src="assets/photo3.jpg" data-var-src="photo3" alt="" /></div>
+        <div id="ba-bar" style="position:absolute;top:0;bottom:0;width:8px;left:0;background:var(--rose)"></div>
+        <div class="copy" style="top: 330px">
+          <div id="tag-before" class="tag">BEFORE</div>
+        </div>
+        <div class="copy" style="top: 330px">
+          <div id="tag-after" class="tag">AFTER</div>
+        </div>
+      </div>
+
+      <!-- 3. SERVICES 6.6-10.2s : three fast cuts -->
+      <div id="svc1" class="clip" data-start="6.6" data-duration="1.2" data-track-index="1" data-track-kind="graphics">
+        <div class="photo" data-layout-allow-overflow><img id="svc1-img" src="assets/photo4.jpg" data-var-src="photo4" alt="" /></div>
+        <div class="shade"></div>
+        <div class="copy" style="top: 900px">
+          <div class="label">01</div>
+          <div id="svc1-name" class="svc-name serif" data-var-text="service1">Lash extensions</div>
+        </div>
+      </div>
+      <div id="svc2" class="clip" data-start="7.8" data-duration="1.2" data-track-index="1" data-track-kind="graphics">
+        <div class="photo" data-layout-allow-overflow><img id="svc2-img" src="assets/photo5.jpg" data-var-src="photo5" alt="" /></div>
+        <div class="shade"></div>
+        <div class="copy" style="top: 900px">
+          <div class="label">02</div>
+          <div id="svc2-name" class="svc-name serif" data-var-text="service2">Lash lift</div>
+        </div>
+      </div>
+      <div id="svc3" class="clip" data-start="9" data-duration="1.2" data-track-index="1" data-track-kind="graphics">
+        <div class="photo" data-layout-allow-overflow><img id="svc3-img" src="assets/photo6.jpg" data-var-src="photo6" alt="" /></div>
+        <div class="shade"></div>
+        <div class="copy" style="top: 900px">
+          <div class="label">03</div>
+          <div id="svc3-name" class="svc-name serif" data-var-text="service3">Brows &amp; microblading</div>
+        </div>
+      </div>
+
+      <!-- 4. MOBILE (option B touch) 10.2-13.2s -->
+      <div id="mob" class="clip" data-start="10.2" data-duration="3" data-track-index="1" data-track-kind="graphics">
+        <div class="photo" data-layout-allow-overflow><img id="mob-img" src="assets/photo7.jpg" data-var-src="photo7" alt="" /></div>
+        <div class="shade" style="background: rgba(20,11,16,0.62)"></div>
+        <div class="copy" style="top: 420px">
+          <div id="mob-l1" class="line serif">No salon.</div>
+          <div id="mob-l2" class="line serif">No commute.</div>
+          <div id="mob-door" class="line serif">Lashes at your door.</div>
+          <div id="mob-city">
+            <svg width="30" height="40" viewBox="0 0 24 32" aria-hidden="true">
+              <path d="M12 0C5.4 0 0 5.4 0 12c0 9 12 20 12 20s12-11 12-20C24 5.4 18.6 0 12 0zm0 17a5 5 0 1 1 0-10 5 5 0 0 1 0 10z" fill="#e8b4c4"/>
+            </svg>
+            <span data-var-text="city">STOCKHOLM</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. END CARD 13.2-16.5s -->
+      <div id="endcard" class="clip" data-start="13.2" data-duration="5.3" data-track-index="1" data-track-kind="graphics">
+        <div id="end"></div>
+        <div class="copy" style="top: 400px">
+          <div id="end-handle" class="serif">@lash.bysoukii</div>
+          <div id="end-rule"></div>
+          <div id="end-what">Mobile lash &amp; brow artist<br />Certified trainer · Stockholm</div>
+          <div id="end-cta" data-var-text="cta">BOOK NOW · DM</div>
+          <div id="end-phone" data-var-text="phone">+46 73-345 92 51</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const E = "power3.out";
+
+      // 1. Hook: slow push-in; the line is already readable on frame 0
+      tl.fromTo("#hook-img", { scale: 1.12 }, { scale: 1.0, duration: 2.6, ease: "none" }, 0);
+      tl.fromTo("#hook-pov", { opacity: 0.85 }, { opacity: 1, duration: 0.3 }, 0);
+
+      // 2. Before -> After wipe
+      tl.fromTo("#before-img", { scale: 1.06 }, { scale: 1.0, duration: 2.0, ease: "none" }, 2.6);
+      tl.from("#tag-before", { x: -60, opacity: 0, duration: 0.35, ease: E }, 2.65);
+      tl.set("#after", { clipPath: "inset(0 100% 0 0)" }, 2.6);
+      tl.set("#ba-bar", { opacity: 0 }, 2.6);
+      tl.set("#tag-after", { opacity: 0 }, 2.6);
+      tl.to("#tag-before", { opacity: 0, duration: 0.15 }, 4.2);
+      tl.set("#ba-bar", { opacity: 1 }, 4.3);
+      tl.to("#after", { clipPath: "inset(0 0% 0 0)", duration: 0.7, ease: "power2.inOut" }, 4.3);
+      tl.fromTo("#ba-bar", { x: 0 }, { x: 1072, duration: 0.7, ease: "power2.inOut" }, 4.3);
+      tl.to("#ba-bar", { opacity: 0, duration: 0.1 }, 5.0);
+      tl.fromTo("#after-img", { scale: 1.0 }, { scale: 1.08, duration: 2.3, ease: "none" }, 4.3);
+      tl.fromTo("#tag-after", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.35, ease: E }, 4.95);
+
+      // 3. Services: punch-in per cut, name slides up
+      [["#svc1", 6.6], ["#svc2", 7.8], ["#svc3", 9.0]].forEach(([id, t]) => {
+        tl.fromTo(id + "-img", { scale: 1.15 }, { scale: 1.02, duration: 1.2, ease: "power2.out" }, t);
+        tl.from(id + "-name", { y: 50, opacity: 0, duration: 0.4, ease: E }, t + 0.08);
+      });
+
+      // 4. Mobile: lines stack in on the beat
+      tl.fromTo("#mob-img", { scale: 1.0 }, { scale: 1.08, duration: 3, ease: "none" }, 10.2);
+      tl.from("#mob-l1", { y: 40, opacity: 0, duration: 0.35, ease: E }, 10.3);
+      tl.from("#mob-l2", { y: 40, opacity: 0, duration: 0.35, ease: E }, 10.9);
+      tl.from("#mob-door", { y: 40, opacity: 0, duration: 0.45, ease: E }, 11.5);
+      tl.from("#mob-city", { opacity: 0, duration: 0.4 }, 12.2);
+
+      // 5. End card
+      tl.from("#end-handle", { y: 40, opacity: 0, duration: 0.5, ease: E }, 13.3);
+      tl.from("#end-rule", { scaleX: 0, duration: 0.5, ease: "power2.inOut" }, 13.45);
+      tl.from("#end-what", { opacity: 0, duration: 0.4 }, 13.5);
+      tl.from("#end-cta", { scale: 0.85, opacity: 0, duration: 0.4, ease: "back.out(2)" }, 13.8);
+      tl.from("#end-phone", { opacity: 0, duration: 0.4 }, 14.0);
+
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
