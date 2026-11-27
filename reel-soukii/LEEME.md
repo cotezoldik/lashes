@@ -15,3 +15,9 @@ Para poner las fotos reales, reemplaza los archivos de `assets/` con el mismo no
 | photo7.jpg | Ella trabajando a domicilio | 10,2–13,2 s |
 
 Luego: `npx hyperframes render -o reel.mp4`. Sin música a propósito: añade un audio en tendencia dentro de Instagram al publicar.
+
+## Audio (demo final)
+- Voz en off: Kokoro, voz `af_heart` (uso comercial permitido), archivos en `assets/voice/`.
+- Música: catálogo HeyGen, pista `07f3d9bb0c06471a8f45543f8c2f6aaa` (120 BPM, sin voces), `assets/music/bed.wav`.
+- Efectos: incluidos con HyperFrames, `assets/sfx/`.
+- Mezcla final normalizada a -14 LUFS (estándar para redes).
